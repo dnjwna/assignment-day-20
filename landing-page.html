@@ -8,15 +8,17 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #0f0e0c;
-      --stone: #7c7b78;
-      --linen: #f5f3ef;
-      --cream: #faf9f7;
-      --accent: #c8a96e;
+      --ink:         #0f0e0c;
+      --stone:       #7c7b78;
+      --linen:       #f5f3ef;
+      --cream:       #faf9f7;
+      --accent:      #c8a96e;
       --accent-dark: #a88a50;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       font-family: 'DM Sans', sans-serif;
@@ -29,7 +31,6 @@
       font-family: 'DM Serif Display', serif;
     }
 
-    /* ── Noise texture overlay ── */
     body::before {
       content: '';
       position: fixed;
@@ -40,47 +41,44 @@
       opacity: 0.4;
     }
 
-    /* ── Animations ── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(28px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+
     @keyframes fadeIn {
       from { opacity: 0; }
       to   { opacity: 1; }
     }
-    @keyframes shimmer {
-      0%   { background-position: -200% center; }
-      100% { background-position: 200% center; }
-    }
+
     @keyframes float {
       0%, 100% { transform: translateY(0px); }
       50%       { transform: translateY(-10px); }
     }
+
     @keyframes lineGrow {
       from { width: 0; }
       to   { width: 64px; }
     }
 
-    .fade-up  { animation: fadeUp 0.8s ease both; }
-    .fade-in  { animation: fadeIn 0.8s ease both; }
-    .delay-1  { animation-delay: 0.15s; }
-    .delay-2  { animation-delay: 0.3s; }
-    .delay-3  { animation-delay: 0.45s; }
-    .delay-4  { animation-delay: 0.6s; }
-    .delay-5  { animation-delay: 0.75s; }
+    .fade-up { animation: fadeUp 0.8s ease both; }
+    .fade-in { animation: fadeIn 0.8s ease both; }
+
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.6s; }
+    .delay-5 { animation-delay: 0.75s; }
 
     .float-card { animation: float 5s ease-in-out infinite; }
 
-    /* ── Nav ── */
     nav {
-      background: rgba(250,249,247,0.88);
+      background: rgba(250, 249, 247, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(15,14,12,0.08);
+      border-bottom: 1px solid rgba(15, 14, 12, 0.08);
     }
 
-    /* ── Gold button ── */
     .btn-primary {
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
       color: white;
@@ -88,11 +86,11 @@
       letter-spacing: 0.02em;
       border-radius: 4px;
       transition: all 0.3s ease;
-      box-shadow: 0 2px 16px rgba(200,169,110,0.3);
+      box-shadow: 0 2px 16px rgba(200, 169, 110, 0.3);
     }
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(200,169,110,0.45);
+      box-shadow: 0 6px 24px rgba(200, 169, 110, 0.45);
     }
 
     .btn-outline {
@@ -107,7 +105,6 @@
       color: var(--cream);
     }
 
-    /* ── Hero headline gradient ── */
     .headline-gradient {
       background: linear-gradient(135deg, var(--ink) 40%, var(--accent) 100%);
       -webkit-background-clip: text;
@@ -115,7 +112,6 @@
       background-clip: text;
     }
 
-    /* ── Divider line ── */
     .line-accent {
       display: block;
       height: 2px;
@@ -124,66 +120,6 @@
       border-radius: 2px;
     }
 
-    /* ── Feature card ── */
-    .feature-card {
-      background: white;
-      border: 1px solid rgba(15,14,12,0.07);
-      border-radius: 12px;
-      transition: all 0.35s ease;
-    }
-    .feature-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 8px 40px rgba(200,169,110,0.12);
-      transform: translateY(-4px);
-    }
-
-    /* ── Pricing card ── */
-    .pricing-card {
-      background: white;
-      border: 1px solid rgba(15,14,12,0.08);
-      border-radius: 16px;
-      transition: all 0.3s ease;
-    }
-    .pricing-card:hover { transform: translateY(-4px); }
-
-    .pricing-card.featured {
-      background: var(--ink);
-      color: white;
-      border-color: var(--ink);
-      transform: scale(1.04);
-      box-shadow: 0 20px 60px rgba(15,14,12,0.18);
-    }
-    .pricing-card.featured:hover { transform: scale(1.04) translateY(-4px); }
-
-    /* ── Newsletter ── */
-    .newsletter-section {
-      background: var(--ink);
-    }
-
-    .newsletter-input {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: white;
-      border-radius: 4px;
-      outline: none;
-      transition: border 0.3s ease;
-    }
-    .newsletter-input::placeholder { color: rgba(255,255,255,0.4); }
-    .newsletter-input:focus { border-color: var(--accent); }
-
-    /* ── Ticker ── */
-    .ticker-track {
-      display: flex;
-      gap: 3rem;
-      animation: ticker 18s linear infinite;
-      white-space: nowrap;
-    }
-    @keyframes ticker {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
-
-    /* ── Section label ── */
     .section-label {
       font-size: 0.72rem;
       letter-spacing: 0.18em;
@@ -192,23 +128,73 @@
       font-weight: 500;
     }
 
-    /* ── Scrollbar ── */
-    ::-webkit-scrollbar { width: 6px; }
+    .feature-card {
+      background: white;
+      border: 1px solid rgba(15, 14, 12, 0.07);
+      border-radius: 12px;
+      transition: all 0.35s ease;
+    }
+    .feature-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 40px rgba(200, 169, 110, 0.12);
+      transform: translateY(-4px);
+    }
+
+    .pricing-card {
+      background: white;
+      border: 1px solid rgba(15, 14, 12, 0.08);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .pricing-card.featured {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+      transform: scale(1.04);
+      box-shadow: 0 20px 60px rgba(15, 14, 12, 0.18);
+    }
+    .pricing-card.featured:hover {
+      transform: scale(1.04) translateY(-4px);
+    }
+
+    @media (max-width: 640px) {
+      .pricing-card.featured {
+        transform: scale(1);
+      }
+    }
+
+    .newsletter-section {
+      background: var(--ink);
+    }
+
+    .newsletter-input {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      border-radius: 4px;
+      outline: none;
+      transition: border 0.3s ease;
+    }
+    .newsletter-input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+    .newsletter-input:focus {
+      border-color: var(--accent);
+    }
+
+    ::-webkit-scrollbar       { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--cream); }
     ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
 
-    /* ── Smooth scroll ── */
     html { scroll-behavior: smooth; }
-
-    /* ── Mobile tweaks ── */
-    @media (max-width: 640px) {
-      .pricing-card.featured { transform: scale(1); }
-    }
   </style>
 </head>
 <body>
 
-  <!-- ──────────────── NAV ──────────────── -->
   <nav class="fixed top-0 left-0 right-0 z-50">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2 group">
@@ -216,8 +202,8 @@
         <span style="font-family:'DM Serif Display',serif; font-size:1.15rem; color:var(--ink);">Shoply</span>
       </a>
       <div class="hidden md:flex items-center gap-8 text-sm" style="color:var(--stone);">
-        <a href="#features" class="hover:text-amber-700 transition-colors">Features</a>
-        <a href="#pricing" class="hover:text-amber-700 transition-colors">Pricing</a>
+        <a href="#features"   class="hover:text-amber-700 transition-colors">Features</a>
+        <a href="#pricing"    class="hover:text-amber-700 transition-colors">Pricing</a>
         <a href="#newsletter" class="hover:text-amber-700 transition-colors">Newsletter</a>
       </div>
       <div class="flex items-center gap-3">
@@ -227,16 +213,15 @@
     </div>
   </nav>
 
-  <!-- ──────────────── HERO ──────────────── -->
   <section class="min-h-screen flex flex-col justify-center pt-24 pb-16 px-6 relative overflow-hidden">
-    <!-- Background decorative circles -->
-    <div class="absolute top-32 right-0 w-96 h-96 rounded-full opacity-5" style="background: var(--accent); filter: blur(80px); transform: translate(30%, -10%);"></div>
-    <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full opacity-5" style="background: var(--accent); filter: blur(60px); transform: translate(-30%, 20%);"></div>
+    <div class="absolute top-32 right-0 w-96 h-96 rounded-full opacity-5"
+         style="background: var(--accent); filter: blur(80px); transform: translate(30%, -10%);"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full opacity-5"
+         style="background: var(--accent); filter: blur(60px); transform: translate(-30%, 20%);"></div>
 
     <div class="max-w-6xl mx-auto w-full">
       <div class="grid lg:grid-cols-2 gap-16 items-center">
 
-        <!-- Left: Copy -->
         <div>
           <div class="fade-up flex items-center gap-3 mb-8">
             <span class="section-label">Launching 2025</span>
@@ -247,35 +232,40 @@
             <em>worry less.</em>
           </h1>
           <p class="fade-up delay-2 text-lg leading-relaxed mb-10 max-w-md" style="color:var(--stone);">
-            Shoply gives modern brands the tools to build beautiful storefronts, automate operations, and grow revenue — all from one elegant dashboard.
+            Shoply gives modern brands the tools to build beautiful storefronts, automate operations,
+            and grow revenue — all from one elegant dashboard.
           </p>
           <div class="fade-up delay-3 flex flex-wrap gap-4">
             <a href="#" class="btn-primary px-8 py-3.5 text-sm inline-flex items-center gap-2">
               Start Free Trial
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </a>
             <a href="#features" class="btn-outline px-8 py-3.5 text-sm inline-flex items-center gap-2">
               See Features
             </a>
           </div>
-          <p class="fade-up delay-4 text-xs mt-5" style="color:var(--stone);">No credit card required · Free for 14 days · Cancel anytime</p>
+          <p class="fade-up delay-4 text-xs mt-5" style="color:var(--stone);">
+            No credit card required · Free for 14 days · Cancel anytime
+          </p>
         </div>
 
-        <!-- Right: Floating UI mockup -->
         <div class="fade-in delay-3 relative flex justify-center items-center">
           <div class="float-card relative w-full max-w-sm">
-            <!-- Dashboard card -->
-            <div class="rounded-2xl overflow-hidden shadow-2xl" style="border: 1px solid rgba(15,14,12,0.08); background: white;">
-              <!-- Header bar -->
-              <div class="px-5 py-4 flex items-center gap-3" style="border-bottom: 1px solid rgba(15,14,12,0.07);">
+            <div class="rounded-2xl overflow-hidden shadow-2xl"
+                 style="border: 1px solid rgba(15,14,12,0.08); background: white;">
+              <div class="px-5 py-4 flex items-center gap-3"
+                   style="border-bottom: 1px solid rgba(15,14,12,0.07);">
                 <div class="flex gap-1.5">
                   <div class="w-3 h-3 rounded-full bg-red-400"></div>
                   <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
                   <div class="w-3 h-3 rounded-full bg-green-400"></div>
                 </div>
-                <span class="text-xs ml-2" style="color:var(--stone); font-family:'DM Sans',sans-serif;">Dashboard — Shoply</span>
+                <span class="text-xs ml-2" style="color:var(--stone); font-family:'DM Sans',sans-serif;">
+                  Dashboard — Shoply
+                </span>
               </div>
-              <!-- Stat row -->
               <div class="grid grid-cols-2 gap-3 p-5">
                 <div class="rounded-xl p-4" style="background: var(--linen);">
                   <p class="text-xs mb-1" style="color:var(--stone);">Total Revenue</p>
@@ -288,7 +278,6 @@
                   <p class="text-xs mt-1" style="color:#4ade80;">↑ 8.1% this week</p>
                 </div>
               </div>
-              <!-- Mini chart -->
               <div class="px-5 pb-5">
                 <p class="text-xs mb-3" style="color:var(--stone);">Sales this week</p>
                 <div class="flex items-end gap-1.5 h-16">
@@ -302,15 +291,13 @@
                 </div>
               </div>
             </div>
-
-            <!-- Floating badge -->
-            <div class="absolute -top-4 -right-4 bg-white rounded-xl px-4 py-3 shadow-xl" style="border: 1px solid rgba(15,14,12,0.08);">
+            <div class="absolute -top-4 -right-4 bg-white rounded-xl px-4 py-3 shadow-xl"
+                 style="border: 1px solid rgba(15,14,12,0.08);">
               <p class="text-xs" style="color:var(--stone);">Conversion</p>
               <p class="text-lg font-semibold" style="color: var(--accent); font-family:'DM Serif Display',serif;">3.8%</p>
             </div>
-
-            <!-- Floating badge 2 -->
-            <div class="absolute -bottom-4 -left-4 bg-white rounded-xl px-4 py-3 shadow-xl" style="border: 1px solid rgba(15,14,12,0.08);">
+            <div class="absolute -bottom-4 -left-4 bg-white rounded-xl px-4 py-3 shadow-xl"
+                 style="border: 1px solid rgba(15,14,12,0.08);">
               <p class="text-xs" style="color:var(--stone);">New customers</p>
               <p class="text-lg font-semibold" style="font-family:'DM Serif Display',serif;">+284</p>
             </div>
@@ -321,123 +308,126 @@
     </div>
   </section>
 
-  <!-- ──────────────── TICKER ──────────────── -->
-  <div class="overflow-hidden py-5" style="background: var(--linen); border-top:1px solid rgba(15,14,12,0.07); border-bottom:1px solid rgba(15,14,12,0.07);">
-    <div class="ticker-track">
-      <span style="color:var(--stone); font-size:0.8rem; letter-spacing:0.12em;">FAST STOREFRONT BUILDER</span>
-      <span style="color:var(--accent);">✦</span>
-      <span style="color:var(--stone); font-size:0.8rem; letter-spacing:0.12em;">REAL-TIME ANALYTICS</span>
-      <span style="color:var(--accent);">✦</span>
-      <span style="color:var(--stone); font-size:0.8rem; letter-spacing:0.12em;">INVENTORY MANAGEMENT</span>
-      <span style="color:var(--accent);">✦</span>
-      <span style="color:var(--stone); font-size:0.8rem; letter-spacing:0.12em;">MULTI-CHANNEL SELLING</span>
-      <span style="color:var(--accent);">✦</span>
-      <span style="color:var(--stone); font-size:0.8rem; letter-spacing:0.12em;">AI PRODUCT SUGGESTIONS</span>
-      <span style="color:var(--accent);">✦</span>
-      <span style="color:var(--stone); font-size:0.8rem; letter-spacing:0.12em;">FAST STOREFRONT BUILDER</span>
-      <span style="color:var(--accent);">✦</span>
-      <span style="color:var(--stone); font-size:0.8rem; letter-spacing:0.12em;">REAL-TIME ANALYTICS</span>
-      <span style="color:var(--accent);">✦</span>
-      <span style="color:var(--stone); font-size:0.8rem; letter-spacing:0.12em;">INVENTORY MANAGEMENT</span>
-      <span style="color:var(--accent);">✦</span>
-      <span style="color:var(--stone); font-size:0.8rem; letter-spacing:0.12em;">MULTI-CHANNEL SELLING</span>
-      <span style="color:var(--accent);">✦</span>
-      <span style="color:var(--stone); font-size:0.8rem; letter-spacing:0.12em;">AI PRODUCT SUGGESTIONS</span>
-      <span style="color:var(--accent);">✦</span>
-    </div>
-  </div>
-
-  <!-- ──────────────── FEATURES ──────────────── -->
   <section id="features" class="py-28 px-6">
     <div class="max-w-6xl mx-auto">
-
       <div class="mb-16">
         <span class="section-label">Features</span>
         <span class="line-accent mt-3 mb-5" style="animation: lineGrow 0.8s ease both;"></span>
-        <h2 class="text-4xl sm:text-5xl leading-tight mt-4 max-w-lg">Everything you need to <em>scale faster</em></h2>
-        <p class="mt-4 text-base max-w-xl" style="color:var(--stone);">Built for ambitious brands. From solo founders to enterprise teams — Shoply adapts to how you work.</p>
+        <h2 class="text-4xl sm:text-5xl leading-tight mt-4 max-w-lg">
+          Everything you need to <em>scale faster</em>
+        </h2>
+        <p class="mt-4 text-base max-w-xl" style="color:var(--stone);">
+          Built for ambitious brands. From solo founders to enterprise teams — Shoply adapts to how you work.
+        </p>
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        <!-- Feature 1 -->
         <div class="feature-card p-7">
           <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: var(--linen);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+            </svg>
           </div>
           <h3 class="text-xl mb-2">Drag & Drop Builder</h3>
-          <p class="text-sm leading-relaxed" style="color:var(--stone);">Launch a stunning storefront in minutes. No coding needed — just drag, drop, and publish.</p>
+          <p class="text-sm leading-relaxed" style="color:var(--stone);">
+            Launch a stunning storefront in minutes. No coding needed — just drag, drop, and publish.
+          </p>
         </div>
 
-        <!-- Feature 2 -->
         <div class="feature-card p-7">
           <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: var(--linen);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
           </div>
           <h3 class="text-xl mb-2">Real-time Analytics</h3>
-          <p class="text-sm leading-relaxed" style="color:var(--stone);">Know what's selling, who's buying, and where growth is coming from — live, in one view.</p>
+          <p class="text-sm leading-relaxed" style="color:var(--stone);">
+            Know what's selling, who's buying, and where growth is coming from — live, in one view.
+          </p>
         </div>
 
-        <!-- Feature 3 -->
         <div class="feature-card p-7">
           <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: var(--linen);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
           </div>
           <h3 class="text-xl mb-2">Inventory Control</h3>
-          <p class="text-sm leading-relaxed" style="color:var(--stone);">Track stock across warehouses, set low-stock alerts, and sync with suppliers automatically.</p>
+          <p class="text-sm leading-relaxed" style="color:var(--stone);">
+            Track stock across warehouses, set low-stock alerts, and sync with suppliers automatically.
+          </p>
         </div>
 
-        <!-- Feature 4 -->
         <div class="feature-card p-7">
           <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: var(--linen);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
           </div>
           <h3 class="text-xl mb-2">Payments & Checkout</h3>
-          <p class="text-sm leading-relaxed" style="color:var(--stone);">Seamless, fast checkout with 30+ payment gateways including local Indonesian options like QRIS & GoPay.</p>
+          <p class="text-sm leading-relaxed" style="color:var(--stone);">
+            Seamless, fast checkout with 30+ payment gateways including local Indonesian options like QRIS & GoPay.
+          </p>
         </div>
 
-        <!-- Feature 5 -->
         <div class="feature-card p-7">
           <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: var(--linen);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
           </div>
           <h3 class="text-xl mb-2">Multi-channel Selling</h3>
-          <p class="text-sm leading-relaxed" style="color:var(--stone);">Sell on your website, Tokopedia, Shopee, Instagram, and TikTok Shop — all managed from one place.</p>
+          <p class="text-sm leading-relaxed" style="color:var(--stone);">
+            Sell on your website, Tokopedia, Shopee, Instagram, and TikTok Shop — all managed from one place.
+          </p>
         </div>
 
-        <!-- Feature 6 -->
         <div class="feature-card p-7">
           <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background: var(--linen);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
           </div>
           <h3 class="text-xl mb-2">AI-Powered Insights</h3>
-          <p class="text-sm leading-relaxed" style="color:var(--stone);">Get personalized product recommendations, demand forecasts, and pricing tips powered by AI.</p>
+          <p class="text-sm leading-relaxed" style="color:var(--stone);">
+            Get personalized product recommendations, demand forecasts, and pricing tips powered by AI.
+          </p>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- ──────────────── PRICING ──────────────── -->
   <section id="pricing" class="py-28 px-6" style="background: var(--linen);">
     <div class="max-w-6xl mx-auto">
-
       <div class="mb-16 text-center">
         <span class="section-label">Pricing</span>
         <h2 class="text-4xl sm:text-5xl mt-4 mb-4">Simple, honest pricing</h2>
-        <p class="text-base max-w-md mx-auto" style="color:var(--stone);">No hidden fees. No surprises. Just the plan that fits your stage of growth.</p>
+        <p class="text-base max-w-md mx-auto" style="color:var(--stone);">
+          No hidden fees. No surprises. Just the plan that fits your stage of growth.
+        </p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6 items-center">
 
-        <!-- Starter -->
         <div class="pricing-card p-8">
           <p class="section-label mb-3">Starter</p>
           <div class="flex items-end gap-1 mb-1">
             <span class="text-5xl" style="font-family:'DM Serif Display',serif;">$0</span>
             <span class="text-sm mb-2" style="color:var(--stone);">/month</span>
           </div>
-          <p class="text-sm mb-8" style="color:var(--stone);">Perfect for side projects and new sellers testing the market.</p>
+          <p class="text-sm mb-8" style="color:var(--stone);">
+            Perfect for side projects and new sellers testing the market.
+          </p>
           <ul class="space-y-3 mb-8 text-sm" style="color:var(--stone);">
             <li class="flex items-center gap-2"><span style="color:var(--accent);">✓</span> Up to 50 products</li>
             <li class="flex items-center gap-2"><span style="color:var(--accent);">✓</span> 1 storefront</li>
@@ -447,17 +437,19 @@
           <a href="#" class="block text-center py-3 text-sm btn-outline">Get started free</a>
         </div>
 
-        <!-- Growth (featured) -->
         <div class="pricing-card featured p-8">
           <div class="flex items-center justify-between mb-3">
             <p class="text-xs font-medium tracking-widest uppercase" style="color:var(--accent);">Growth</p>
-            <span class="text-xs px-3 py-1 rounded-full font-medium" style="background:rgba(200,169,110,0.15); color:var(--accent);">Most Popular</span>
+            <span class="text-xs px-3 py-1 rounded-full font-medium"
+                  style="background:rgba(200,169,110,0.15); color:var(--accent);">Most Popular</span>
           </div>
           <div class="flex items-end gap-1 mb-1">
             <span class="text-5xl" style="font-family:'DM Serif Display',serif;">$29</span>
             <span class="text-sm mb-2" style="color:rgba(255,255,255,0.5);">/month</span>
           </div>
-          <p class="text-sm mb-8" style="color:rgba(255,255,255,0.55);">For growing brands that need more power and automation.</p>
+          <p class="text-sm mb-8" style="color:rgba(255,255,255,0.55);">
+            For growing brands that need more power and automation.
+          </p>
           <ul class="space-y-3 mb-8 text-sm" style="color:rgba(255,255,255,0.7);">
             <li class="flex items-center gap-2"><span style="color:var(--accent);">✓</span> Unlimited products</li>
             <li class="flex items-center gap-2"><span style="color:var(--accent);">✓</span> 3 storefronts</li>
@@ -468,14 +460,15 @@
           <a href="#" class="block text-center py-3 text-sm btn-primary">Start 14-day free trial</a>
         </div>
 
-        <!-- Scale -->
         <div class="pricing-card p-8">
           <p class="section-label mb-3">Scale</p>
           <div class="flex items-end gap-1 mb-1">
             <span class="text-5xl" style="font-family:'DM Serif Display',serif;">$79</span>
             <span class="text-sm mb-2" style="color:var(--stone);">/month</span>
           </div>
-          <p class="text-sm mb-8" style="color:var(--stone);">For established brands with high volume and complex needs.</p>
+          <p class="text-sm mb-8" style="color:var(--stone);">
+            For established brands with high volume and complex needs.
+          </p>
           <ul class="space-y-3 mb-8 text-sm" style="color:var(--stone);">
             <li class="flex items-center gap-2"><span style="color:var(--accent);">✓</span> Everything in Growth</li>
             <li class="flex items-center gap-2"><span style="color:var(--accent);">✓</span> Unlimited storefronts</li>
@@ -490,12 +483,12 @@
     </div>
   </section>
 
-  <!-- ──────────────── NEWSLETTER / CTA ──────────────── -->
   <section id="newsletter" class="newsletter-section py-28 px-6 relative overflow-hidden">
-    <!-- decorative ring -->
     <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-      <div class="w-[600px] h-[600px] rounded-full opacity-5" style="border: 1px solid var(--accent); transform: scale(1.5);"></div>
-      <div class="w-[400px] h-[400px] rounded-full opacity-5 absolute" style="border: 1px solid var(--accent);"></div>
+      <div class="w-[600px] h-[600px] rounded-full opacity-5"
+           style="border: 1px solid var(--accent); transform: scale(1.5);"></div>
+      <div class="w-[400px] h-[400px] rounded-full opacity-5 absolute"
+           style="border: 1px solid var(--accent);"></div>
     </div>
 
     <div class="max-w-2xl mx-auto text-center relative">
@@ -503,8 +496,9 @@
       <h2 class="text-4xl sm:text-5xl mt-4 mb-5 text-white leading-tight">
         Join 12,000+ sellers<br><em>growing with Shoply</em>
       </h2>
-      <p class="text-base mb-10" style="color:rgba(255,255,255,0.5);">Get weekly tips on e-commerce growth, new platform features, and exclusive early-access invites.</p>
-
+      <p class="text-base mb-10" style="color:rgba(255,255,255,0.5);">
+        Get weekly tips on e-commerce growth, new platform features, and exclusive early-access invites.
+      </p>
       <form onsubmit="handleSubmit(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
         <input
           type="email"
@@ -516,16 +510,20 @@
           Subscribe
         </button>
       </form>
-      <p id="success-msg" class="hidden text-sm mt-4" style="color: var(--accent);">🎉 You're on the list! Welcome aboard.</p>
-      <p class="text-xs mt-5" style="color:rgba(255,255,255,0.3);">No spam. Unsubscribe anytime. We respect your inbox.</p>
+      <p id="success-msg" class="hidden text-sm mt-4" style="color: var(--accent);">
+        🎉 You're on the list! Welcome aboard.
+      </p>
+      <p class="text-xs mt-5" style="color:rgba(255,255,255,0.3);">
+        No spam. Unsubscribe anytime. We respect your inbox.
+      </p>
     </div>
   </section>
 
-  <!-- ──────────────── FOOTER ──────────────── -->
   <footer class="py-10 px-6" style="background: var(--ink); border-top: 1px solid rgba(255,255,255,0.06);">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2">
-        <div class="w-6 h-6 rounded flex items-center justify-center text-white text-xs font-bold" style="background: var(--accent);">S</div>
+        <div class="w-6 h-6 rounded flex items-center justify-center text-white text-xs font-bold"
+             style="background: var(--accent);">S</div>
         <span style="font-family:'DM Serif Display',serif; color:white; font-size:1rem;">Shoply</span>
       </div>
       <p class="text-xs" style="color:rgba(255,255,255,0.3);">© 2025 Shoply Inc. All rights reserved.</p>
@@ -536,32 +534,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    // Newsletter submit handler
-    function handleSubmit(e) {
-      e.preventDefault();
-      document.getElementById('success-msg').classList.remove('hidden');
-      e.target.reset();
-    }
-
-    // Intersection observer for scroll-based fade-up
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.feature-card, .pricing-card').forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(24px)';
-      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
-      observer.observe(el);
-    });
-  </script>
-
 </body>
 </html>
